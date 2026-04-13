@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DELOITTE BRAND COLORS (CSS Custom Properties)
+   ============================================================ */
+:root {
+  --deloitte-green: #86BC25;
+  --deloitte-green-dark: #6B9E1E;
+  --deloitte-black: #000000;
+  --deloitte-dark: #1D1D1B;
+  --deloitte-blue: #0076A8;
+  --deloitte-blue-dark: #005C84;
+  --deloitte-cyan: #00A3E0;
+  --deloitte-teal: #009A44;
+  --deloitte-gray: #75787B;
+}
+
+/* ============================================================
+   AGENT FLOW TREE — Animations
+   ============================================================ */
+
+/* Pulsing glow for running agent nodes */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 118, 168, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(0, 118, 168, 0.5); }
+}
+
+@keyframes pulse-glow-green {
+  0%, 100% { box-shadow: 0 0 5px rgba(134, 188, 37, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(134, 188, 37, 0.5); }
+}
+
+/* Shimmer effect for progress bars */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Fade-in for newly revealed content */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+/* Data flow particles along edges */
+@keyframes flow-particle {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.agent-node-running {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   REACT FLOW — Customizations
+   ============================================================ */
+
+.react-flow__node {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+/* Animated edge (dashes moving) */
+.react-flow__edge.animated path {
+  stroke-dasharray: 8;
+  animation: dash 0.8s linear infinite;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -16; }
+}
+
+/* Custom edge markers */
+.react-flow__arrowhead polyline {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* MiniMap */
+.react-flow__minimap {
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* ============================================================
+   KPI DASHBOARD — Card transitions
+   ============================================================ */
+
+.kpi-card-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.kpi-card-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* RAG status pulse for Red KPIs */
+@keyframes rag-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}
+
+.rag-pulse-red {
+  animation: rag-pulse-red 2s infinite;
+}
+
+/* ============================================================
+   SCROLLBAR — Deloitte styled
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* ============================================================
+   TIMELINE — Smooth auto-scroll
+   ============================================================ */
+
+.timeline-scroll {
+  scroll-behavior: smooth;
+}
+
+/* ============================================================
+   TOAST NOTIFICATIONS — Slide-in from right
+   ============================================================ */
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ============================================================
+   GENERAL — Typography & Utilities
+   ============================================================ */
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles using Deloitte blue */
+*:focus-visible {
+  outline: 2px solid var(--deloitte-blue);
+  outline-offset: 2px;
+}

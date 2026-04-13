@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1a4e"/>
+      <stop offset="100%" stop-color="#0d0d2b"/>
+    </radialGradient>
+    <radialGradient id="body" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#e8eeff"/>
+      <stop offset="100%" stop-color="#c4d4f0"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="35%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- Outer glow -->
+  <ellipse cx="64" cy="58" rx="36" ry="42" fill="white" opacity="0.08" filter="url(#softglow)"/>
+  <!-- Ghost body -->
+  <path d="M64 18 C42 18, 28 34, 28 54 L28 82 Q28 88, 34 84 Q40 80, 44 86 Q48 92, 52 86 L54 82 Q56 78, 60 82 L64 88 Q68 82, 72 82 L74 86 Q78 92, 82 86 Q86 80, 92 84 Q98 88, 98 82 L98 54 C98 34, 84 18, 64 18Z"
+    fill="url(#body)" filter="url(#glow)"/>
+  <!-- Body shine -->
+  <path d="M64 20 C44 20, 32 34, 32 52 L32 60 C32 42, 44 28, 60 26 C68 25, 74 28, 78 32 C70 22, 58 20, 64 20Z"
+    fill="url(#shine)"/>
+  <!-- Eyes -->
+  <ellipse cx="50" cy="50" rx="7" ry="9" fill="white"/>
+  <ellipse cx="76" cy="50" rx="7" ry="9" fill="white"/>
+  <!-- Pupils (purple like the original) -->
+  <ellipse cx="52" cy="51" rx="4" ry="5.5" fill="#6a4aad"/>
+  <ellipse cx="78" cy="51" rx="4" ry="5.5" fill="#6a4aad"/>
+  <!-- Eye highlights -->
+  <ellipse cx="53.5" cy="49" rx="1.8" ry="2.2" fill="white"/>
+  <ellipse cx="79.5" cy="49" rx="1.8" ry="2.2" fill="white"/>
+  <!-- Happy mouth -->
+  <path d="M55 64 Q64 74, 73 64" fill="none" stroke="#6a4aad" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Cheek blush -->
+  <ellipse cx="40" cy="60" rx="5" ry="3.5" fill="#dba8c8" opacity="0.45"/>
+  <ellipse cx="86" cy="60" rx="5" ry="3.5" fill="#dba8c8" opacity="0.45"/>
+  <!-- Deloitte green sparkle -->
+  <circle cx="94" cy="24" r="3.5" fill="#86BC25" opacity="0.9"/>
+  <circle cx="98" cy="30" r="1.5" fill="#86BC25" opacity="0.5"/>
+  <circle cx="28" cy="28" r="2" fill="#00A3E0" opacity="0.6"/>
+</svg>

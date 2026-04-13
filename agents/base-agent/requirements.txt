@@ -1,0 +1,7 @@
+generative-ai-hub-sdk>=3.0.0
+crewai>=0.80.0
+pyrfc>=3.0.0
+requests>=2.31.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+hdbcli>=2.18.0

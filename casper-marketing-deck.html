@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Casper — Agentic IT Operations | Marketing Deck</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #86BC25;
+    --green-dark: #6B9E1E;
+    --blue: #0076A8;
+    --blue-dark: #005C84;
+    --cyan: #00A3E0;
+    --teal: #009A44;
+    --dark: #1D1D1B;
+    --gray: #75787B;
+    --light: #F8F9FA;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--dark);
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ── Slide Container ── */
+  .deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateX(40px);
+    padding: 48px 64px;
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1; pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  /* ── Navigation ── */
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 40px;
+    background: rgba(29,29,27,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-bar .brand { display: flex; align-items: center; gap: 10px; }
+  .nav-bar .brand svg { width: 28px; height: 28px; }
+  .nav-bar .brand span { font-weight: 700; font-size: 14px; color: white; }
+  .nav-bar .brand small { font-size: 9px; color: var(--gray); text-transform: uppercase; letter-spacing: 2px; }
+  .nav-btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    color: white; padding: 8px 24px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn:hover { background: var(--green); border-color: var(--green); }
+  .nav-btn.primary { background: var(--green); border-color: var(--green); }
+  .nav-btn.primary:hover { background: var(--green-dark); }
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; background: var(--green);
+    z-index: 101; transition: width 0.4s ease;
+  }
+  .slide-counter {
+    font-size: 12px; color: var(--gray); font-weight: 500;
+    min-width: 60px; text-align: center;
+  }
+
+  /* ── Shared Typography ── */
+  .slide-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--green); margin-bottom: 12px;
+  }
+  .slide-title {
+    font-size: 48px; font-weight: 900; line-height: 1.1;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  .slide-subtitle {
+    font-size: 20px; font-weight: 300; color: rgba(255,255,255,0.7);
+    line-height: 1.5; max-width: 720px;
+  }
+  .highlight { color: var(--green); }
+  .highlight-blue { color: var(--cyan); }
+
+  /* ── SLIDE 1: Cover ── */
+  .cover { justify-content: center; align-items: center; text-align: center; background: var(--dark); }
+  .cover::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(134,188,37,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(0,118,168,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,163,224,0.05) 0%, transparent 50%);
+  }
+  .cover .ghost-hero {
+    width: 120px; height: 120px; margin-bottom: 32px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(134,188,37,0.3));
+    position: relative; z-index: 1;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .cover .slide-title { font-size: 64px; position: relative; z-index: 1; }
+  .cover .slide-subtitle { max-width: 600px; position: relative; z-index: 1; }
+  .cover .tagline {
+    margin-top: 40px; display: flex; gap: 32px; position: relative; z-index: 1;
+  }
+  .cover .tagline .tag {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.5);
+  }
+  .cover .tagline .tag .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+  }
+  .deloitte-bar {
+    position: absolute; bottom: 80px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 48px; z-index: 1;
+  }
+  .deloitte-bar span {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 2px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── SLIDE 2: The Problem ── */
+  .problem { background: linear-gradient(135deg, #1a0a0a 0%, var(--dark) 60%); }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    flex: 1; align-items: center;
+  }
+  .problem-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px;
+  }
+  .stat-card {
+    background: rgba(255,50,50,0.08); border: 1px solid rgba(255,50,50,0.2);
+    border-radius: 12px; padding: 20px;
+  }
+  .stat-card .num {
+    font-size: 36px; font-weight: 900; color: #ff6b6b; line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 6px; font-weight: 500;
+  }
+  .pain-list {
+    list-style: none; display: flex; flex-direction: column; gap: 16px;
+  }
+  .pain-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.5;
+  }
+  .pain-list li .icon {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: rgba(255,100,100,0.15); color: #ff6b6b;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 12px; margin-top: 2px;
+  }
+
+  /* ── SLIDE 3: Introducing Casper ── */
+  .intro { background: var(--dark); }
+  .intro::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(134,188,37,0.06) 0%, transparent 50%);
+  }
+  .intro-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px;
+    flex: 1; align-items: center; position: relative; z-index: 1;
+  }
+  .pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .pillar {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 20px; transition: all 0.3s;
+  }
+  .pillar:hover { border-color: var(--green); background: rgba(134,188,37,0.06); }
+  .pillar .p-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 10px;
+  }
+  .pillar h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .pillar p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* ── SLIDE 4: KPI Dashboard ── */
+  .dashboard-slide { background: var(--dark); padding: 36px 48px; }
+  .dash-mock {
+    flex: 1; display: flex; gap: 12px;
+    margin-top: 20px; position: relative; z-index: 1;
+  }
+  .dash-sidebar {
+    width: 180px; background: #1D1D1B; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08); padding: 16px;
+    display: flex; flex-direction: column;
+  }
+  .dash-sidebar .logo-area {
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 12px;
+  }
+  .dash-sidebar .logo-area svg { width: 24px; height: 24px; }
+  .dash-sidebar .logo-area span { font-size: 13px; font-weight: 700; }
+  .dash-nav-item {
+    padding: 8px 12px; border-radius: 6px; font-size: 11px;
+    font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.4);
+  }
+  .dash-nav-item.active { background: var(--green); color: white; }
+  .dash-nav-item .nav-dot { width: 6px; height: 6px; border-radius: 3px; background: currentColor; }
+  .dash-main {
+    flex: 1; background: #f3f4f6; border-radius: 12px; padding: 20px;
+    overflow: hidden;
+  }
+  .dash-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .dash-header h3 { font-size: 16px; font-weight: 800; color: #000; }
+  .dash-header .refresh-btn {
+    background: white; border: 1px solid #e5e7eb; border-radius: 6px;
+    padding: 4px 12px; font-size: 10px; color: #333; font-weight: 600;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi-domain {
+    border-radius: 10px; overflow: hidden;
+    border: 2px solid #e5e7eb;
+  }
+  .kpi-domain.red-border { border-color: #fca5a5; box-shadow: 0 4px 12px rgba(255,0,0,0.08); }
+  .kpi-domain.amber-border { border-color: #fcd34d; }
+  .kpi-domain-header {
+    padding: 8px 12px; display: flex; justify-content: space-between;
+    align-items: center; color: white; font-size: 10px; font-weight: 700;
+  }
+  .kpi-domain-header .badges { display: flex; gap: 4px; }
+  .kpi-badge {
+    padding: 1px 6px; border-radius: 8px; font-size: 8px; font-weight: 800;
+  }
+  .kpi-badge.red { background: #fee2e2; color: #dc2626; }
+  .kpi-badge.amber { background: #fef3c7; color: #d97706; }
+  .kpi-badge.green { background: #dcfce7; color: #16a34a; }
+  .kpi-item {
+    padding: 8px 12px; background: white;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .kpi-item .kpi-name { font-size: 10px; color: #333; font-weight: 500; }
+  .kpi-item .kpi-val {
+    font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 4px;
+  }
+  .kpi-item .kpi-val.red { color: #dc2626; }
+  .kpi-item .kpi-val.amber { color: #d97706; }
+  .kpi-item .kpi-val.green { color: #16a34a; }
+  .sparkline {
+    display: inline-flex; align-items: flex-end; gap: 1px; height: 16px; margin-left: 8px;
+  }
+  .sparkline .bar {
+    width: 3px; border-radius: 1px; background: currentColor; opacity: 0.4;
+  }
+
+  /* ── SLIDE 5: Top-Down Flow ── */
+  .flow-slide { background: var(--dark); padding: 36px 48px; }
+  .flow-cols {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px;
+    flex: 1; margin-top: 16px;
+  }
+  .flow-steps {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .flow-step {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 14px; border-radius: 8px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+  }
+  .flow-step:hover { border-color: var(--green); background: rgba(134,188,37,0.05); }
+  .flow-step .step-num {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--green); color: white; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0;
+  }
+  .flow-step h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .flow-step p { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+  /* Agent tree mockup */
+  .agent-tree-mock {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 20px; position: relative;
+  }
+  .agent-tree-mock h4 {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--green); margin-bottom: 16px;
+  }
+  .tree-node {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 8px; margin-bottom: 6px;
+    border: 1px solid rgba(255,255,255,0.1); font-size: 12px; font-weight: 600;
+    position: relative;
+  }
+  .tree-node.active { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0,163,224,0.2); }
+  .tree-node.done { border-color: var(--green); }
+  .tree-node.queued { border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); }
+  .tree-node .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .tree-node .status-dot.green { background: var(--green); }
+  .tree-node .status-dot.blue { background: var(--cyan); animation: pulse-dot 1.5s infinite; }
+  .tree-node .status-dot.gray { background: rgba(255,255,255,0.2); }
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .tree-connector {
+    width: 2px; height: 8px; background: rgba(255,255,255,0.1);
+    margin-left: 24px;
+  }
+  .tree-indent { margin-left: 28px; }
+  .tree-node .tools {
+    font-size: 9px; color: rgba(255,255,255,0.35);
+    font-weight: 400; margin-left: auto;
+  }
+
+  /* ── SLIDE 6: Bottom-Up Flow ── */
+  .bottomup-slide { background: linear-gradient(135deg, #0a0a1a 0%, var(--dark) 60%); padding: 36px 48px; }
+  .bu-flow {
+    display: flex; gap: 16px; flex: 1; margin-top: 16px; align-items: stretch;
+  }
+  .bu-stage {
+    flex: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 16px; display: flex; flex-direction: column;
+  }
+  .bu-stage .stage-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  }
+  .bu-stage .stage-icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .bu-stage h4 { font-size: 12px; font-weight: 700; }
+  .bu-stage .stage-sub { font-size: 10px; color: rgba(255,255,255,0.4); }
+  .bu-detail {
+    font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.6;
+    flex: 1;
+  }
+  .bu-detail .item {
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .bu-detail .item .bullet {
+    width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+  }
+  .arrow-between {
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green); font-size: 18px; font-weight: 300;
+    min-width: 20px;
+  }
+
+  /* ── SLIDE 7: SRE + ITSM ── */
+  .ecosystem-slide { background: var(--dark); padding: 36px 48px; }
+  .eco-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    flex: 1; margin-top: 16px;
+  }
+  .eco-panel {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 20px;
+  }
+  .eco-panel h4 {
+    font-size: 13px; font-weight: 700; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .eco-panel h4 .badge {
+    font-size: 9px; font-weight: 700; padding: 2px 8px;
+    border-radius: 4px; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .tool-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .tool-chip {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 10px; text-align: center; font-size: 11px;
+    font-weight: 600; transition: all 0.2s;
+  }
+  .tool-chip:hover { border-color: var(--cyan); }
+  .tool-chip .tool-icon { font-size: 20px; margin-bottom: 4px; display: block; }
+  .snow-flow {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .snow-step {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    font-size: 11px; color: rgba(255,255,255,0.7);
+  }
+  .snow-step .s-arrow { color: var(--green); font-weight: 700; }
+
+  /* ── SLIDE 8: Agent Hub ── */
+  .agents-slide { background: var(--dark); padding: 36px 48px; }
+  .agents-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-top: 16px;
+  }
+  .agent-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 14px; transition: all 0.3s;
+  }
+  .agent-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .agent-card .a-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .agent-card .a-icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .agent-card .a-status {
+    font-size: 8px; font-weight: 700; padding: 2px 6px;
+    border-radius: 4px; text-transform: uppercase;
+  }
+  .agent-card .a-status.active { background: rgba(134,188,37,0.15); color: var(--green); }
+  .agent-card .a-status.phase2 { background: rgba(255,255,255,0.08); color: var(--gray); }
+  .agent-card h5 { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+  .agent-card p { font-size: 9px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+  .agent-card .a-model {
+    font-size: 8px; color: var(--cyan); font-weight: 600; margin-top: 6px;
+    padding: 2px 6px; background: rgba(0,163,224,0.1); border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* ── SLIDE 9: Why Game-Changer ── */
+  .gamechange-slide { background: var(--dark); }
+  .gamechange-slide::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(134,188,37,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(0,118,168,0.05) 0%, transparent 50%);
+  }
+  .gc-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+    flex: 1; margin-top: 24px; align-content: start;
+    position: relative; z-index: 1;
+  }
+  .gc-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 24px;
+    transition: all 0.3s;
+  }
+  .gc-card:hover { border-color: var(--green); transform: translateY(-4px); }
+  .gc-card .gc-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 14px;
+  }
+  .gc-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .gc-card p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .gc-card .metric {
+    font-size: 28px; font-weight: 900; color: var(--green);
+    margin-top: 12px; line-height: 1;
+  }
+  .gc-card .metric-label {
+    font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 4px;
+  }
+
+  /* ── SLIDE 10: Pricing ── */
+  .pricing-slide { background: var(--dark); }
+  .pricing-slide::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 70%, rgba(134,188,37,0.05) 0%, transparent 50%);
+  }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 24px; position: relative; z-index: 1;
+  }
+  .price-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 28px 24px; text-align: center;
+    transition: all 0.3s; position: relative;
+  }
+  .price-card:hover { border-color: var(--green); }
+  .price-card.featured {
+    border-color: var(--green); background: rgba(134,188,37,0.06);
+    transform: scale(1.02);
+  }
+  .price-card.featured::before {
+    content: 'MOST POPULAR'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: white; font-size: 9px; font-weight: 800;
+    padding: 3px 12px; border-radius: 4px; letter-spacing: 1px;
+  }
+  .price-card .tier {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--gray); margin-bottom: 8px;
+  }
+  .price-card .price {
+    font-size: 40px; font-weight: 900; line-height: 1;
+  }
+  .price-card .price span { font-size: 16px; font-weight: 400; color: var(--gray); }
+  .price-card .features {
+    margin-top: 20px; text-align: left; display: flex;
+    flex-direction: column; gap: 8px;
+  }
+  .price-card .feat {
+    font-size: 12px; color: rgba(255,255,255,0.6);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .price-card .feat .check { color: var(--green); font-weight: 700; }
+
+  /* ── SLIDE 11: CTA ── */
+  .cta-slide {
+    justify-content: center; align-items: center; text-align: center;
+    background: var(--dark);
+  }
+  .cta-slide::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(134,188,37,0.1) 0%, transparent 50%);
+  }
+  .cta-slide .slide-title { font-size: 56px; position: relative; z-index: 1; }
+  .cta-slide .slide-subtitle { position: relative; z-index: 1; max-width: 640px; }
+  .cta-buttons {
+    display: flex; gap: 16px; margin-top: 32px; position: relative; z-index: 1;
+  }
+  .cta-btn {
+    padding: 14px 36px; border-radius: 10px; font-size: 15px;
+    font-weight: 700; border: none; cursor: pointer; transition: all 0.2s;
+  }
+  .cta-btn.primary { background: var(--green); color: white; }
+  .cta-btn.primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .cta-btn.secondary {
+    background: transparent; color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .cta-btn.secondary:hover { border-color: white; }
+  .cta-slide .ghost-cta {
+    width: 80px; height: 80px; margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(134,188,37,0.3));
+    position: relative; z-index: 1;
+  }
+
+  /* ── Keyboard hint ── */
+  .key-hint {
+    position: fixed; bottom: 52px; right: 40px; z-index: 100;
+    font-size: 10px; color: rgba(255,255,255,0.25);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .key-hint kbd {
+    background: rgba(255,255,255,0.1); padding: 2px 6px;
+    border-radius: 3px; font-family: inherit;
+  }
+
+  /* ── SLIDE 5b: Drill-Down Mock ── */
+  .drilldown-mock {
+    background: #111; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; overflow: hidden;
+  }
+  .dd-topbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px; font-weight: 600;
+  }
+  .dd-topbar .back { color: var(--cyan); cursor: pointer; }
+  .dd-cols { display: grid; grid-template-columns: 1.2fr 1fr; }
+  .dd-rootcause {
+    padding: 14px; border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .dd-rootcause h5 {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--green); font-weight: 700; margin-bottom: 8px;
+  }
+  .dd-finding {
+    font-size: 11px; color: rgba(255,255,255,0.7); line-height: 1.6;
+    padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px;
+    border-left: 3px solid #dc2626; margin-bottom: 10px;
+  }
+  .dd-rec {
+    font-size: 11px; color: rgba(255,255,255,0.7); line-height: 1.6;
+    padding: 10px; background: rgba(134,188,37,0.06); border-radius: 6px;
+    border-left: 3px solid var(--green);
+  }
+  .dd-actions {
+    display: flex; gap: 6px; margin-top: 10px;
+  }
+  .dd-btn {
+    padding: 5px 12px; border-radius: 5px; font-size: 9px; font-weight: 700;
+    border: none; cursor: pointer;
+  }
+  .dd-btn.accept { background: var(--green); color: white; }
+  .dd-btn.deny { background: rgba(255,255,255,0.1); color: white; }
+  .dd-btn.chat { background: rgba(0,118,168,0.2); color: var(--cyan); }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .slide { padding: 32px 40px; }
+    .slide-title { font-size: 36px; }
+    .cover .slide-title { font-size: 48px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .gc-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar" style="width: 0%"></div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 1: COVER -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="deck" id="deck">
+<div class="slide cover active" data-slide="0">
+  <svg class="ghost-hero" viewBox="0 0 64 64">
+    <defs>
+      <radialGradient id="cg1" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#e8eeff"/><stop offset="100%" stop-color="#c4d4f0"/></radialGradient>
+      <filter id="cg2"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path d="M32 4 C18 4,10 16,10 28 L10 46 Q10 50,14 47 Q18 44,21 48 Q24 52,27 48 L28 46 Q30 43,32 46 L34 48 Q36 43,38 46 L39 48 Q42 52,45 48 Q48 44,52 47 Q56 50,56 46 L56 28 C56 16,48 4,32 4Z" fill="url(#cg1)" filter="url(#cg2)"/>
+    <ellipse cx="25" cy="25" rx="4" ry="5" fill="white"/><ellipse cx="39" cy="25" rx="4" ry="5" fill="white"/>
+    <ellipse cx="26.2" cy="25.5" rx="2.2" ry="3" fill="#6a4aad"/><ellipse cx="40.2" cy="25.5" rx="2.2" ry="3" fill="#6a4aad"/>
+    <ellipse cx="26.8" cy="24.5" rx="1" ry="1.2" fill="white"/><ellipse cx="40.8" cy="24.5" rx="1" ry="1.2" fill="white"/>
+    <path d="M27 33 Q32 39,37 33" fill="none" stroke="#6a4aad" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="19" cy="31" rx="3" ry="2" fill="#dba8c8" opacity="0.4"/><ellipse cx="45" cy="31" rx="3" ry="2" fill="#dba8c8" opacity="0.4"/>
+  </svg>
+  <div class="slide-label">Deloitte Agentic IT Operations</div>
+  <div class="slide-title">Meet <span class="highlight">Casper</span></div>
+  <div class="slide-subtitle">
+    The AI-powered platform that autonomously detects, diagnoses, and resolves IT issues across your SAP landscape &mdash; before they impact business.
+  </div>
+  <div class="tagline">
+    <div class="tag"><div class="dot"></div> Autonomous Agents</div>
+    <div class="tag"><div class="dot"></div> Real-Time KPIs</div>
+    <div class="tag"><div class="dot"></div> SAP BTP Native</div>
+    <div class="tag"><div class="dot"></div> Zero Client Install</div>
+  </div>
+  <div class="deloitte-bar">
+    <span>Deloitte Consulting</span>
+    <span>SAP Business Technology Platform</span>
+    <span>Claude AI / GPT-4o</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 2: THE PROBLEM -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide problem" data-slide="1">
+  <div class="slide-label">The Challenge</div>
+  <div class="slide-title">IT Support Is <span style="color:#ff6b6b">Broken</span></div>
+  <div class="problem-grid">
+    <div>
+      <div class="slide-subtitle" style="font-size:16px; max-width:500px;">
+        Enterprise SAP teams drown in reactive firefighting. Critical issues cascade silently until they impact revenue.
+      </div>
+      <div class="problem-stats">
+        <div class="stat-card">
+          <div class="num">4.2hrs</div>
+          <div class="label">Average time to detect a P1 incident</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">72%</div>
+          <div class="label">Of incidents discovered by business users, not IT</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">$2.3M</div>
+          <div class="label">Revenue blocked per pricing error event</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">340+</div>
+          <div class="label">Manual checks per engineer per week</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ul class="pain-list">
+        <li><div class="icon">&times;</div> <div><strong style="color:white">Siloed monitoring</strong> &mdash; SRE tools (Datadog, Splunk) don't speak SAP. Teams toggle between 8+ dashboards.</div></li>
+        <li><div class="icon">&times;</div> <div><strong style="color:white">Reactive triage</strong> &mdash; Engineers manually read logs, cross-reference tables, and Google error codes for hours.</div></li>
+        <li><div class="icon">&times;</div> <div><strong style="color:white">Knowledge silos</strong> &mdash; Senior engineers retire with 20 years of SAP knowledge locked in their heads.</div></li>
+        <li><div class="icon">&times;</div> <div><strong style="color:white">Ticket hell</strong> &mdash; ServiceNow tickets created manually, work notes copy-pasted, KB articles never written.</div></li>
+        <li><div class="icon">&times;</div> <div><strong style="color:white">Blind spots</strong> &mdash; Pricing condition expiry, IDoc partner profile gaps, and batch job drift go unnoticed until orders fail.</div></li>
+        <li><div class="icon">&times;</div> <div><strong style="color:white">No business context</strong> &mdash; A "failed IDoc" alert doesn't tell you it's blocking $2.3M in revenue.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 3: INTRODUCING CASPER -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide intro" data-slide="2">
+  <div class="slide-label">The Solution</div>
+  <div class="slide-title">Agentic IT Operations, <span class="highlight">Reimagined</span></div>
+  <div class="intro-grid">
+    <div>
+      <div class="slide-subtitle" style="font-size:16px; margin-bottom:24px;">
+        Casper deploys a fleet of AI agents that continuously monitor your SAP landscape, autonomously diagnose issues, and recommend fixes &mdash; all in under 60 seconds.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px;">
+          <span style="color:var(--green);font-weight:800;font-size:20px;">01</span>
+          <span><strong>Detect</strong> &mdash; Continuous monitoring catches anomalies in real-time</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px;">
+          <span style="color:var(--green);font-weight:800;font-size:20px;">02</span>
+          <span><strong>Diagnose</strong> &mdash; Specialized agents analyze root cause with SAP domain expertise</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px;">
+          <span style="color:var(--green);font-weight:800;font-size:20px;">03</span>
+          <span><strong>Resolve</strong> &mdash; Recommended fixes with one-click execution and full audit trail</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px;">
+          <span style="color:var(--green);font-weight:800;font-size:20px;">04</span>
+          <span><strong>Learn</strong> &mdash; Every resolution enriches the knowledge base for faster future response</span>
+        </div>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="p-icon" style="background:rgba(134,188,37,0.15);">&#x1f4ca;</div>
+        <h4>KPI Dashboard</h4>
+        <p>4-domain RAG status across Integration, Batch, System Health &amp; Pricing</p>
+      </div>
+      <div class="pillar">
+        <div class="p-icon" style="background:rgba(0,118,168,0.15);">&#x1f916;</div>
+        <h4>8 AI Agents</h4>
+        <p>Specialized micro-agents for every SAP support domain, powered by Claude &amp; GPT-4o</p>
+      </div>
+      <div class="pillar">
+        <div class="p-icon" style="background:rgba(0,163,224,0.15);">&#x1f517;</div>
+        <h4>Universal Integration</h4>
+        <p>Datadog, Splunk, ServiceNow, Teams &mdash; one webhook URL, zero client install</p>
+      </div>
+      <div class="pillar">
+        <div class="p-icon" style="background:rgba(0,154,68,0.15);">&#x1f512;</div>
+        <h4>Enterprise Grade</h4>
+        <p>Multi-tenant on SAP BTP, HANA Cloud, AI Core. SOC2 ready, tenant-isolated.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 4: KPI DASHBOARD -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide dashboard-slide" data-slide="3">
+  <div class="slide-label">Screen: KPI Dashboard</div>
+  <div class="slide-title" style="font-size:32px;">Real-Time <span class="highlight">RAG Status</span> Across All Domains</div>
+  <div class="dash-mock">
+    <!-- Sidebar -->
+    <div class="dash-sidebar">
+      <div class="logo-area">
+        <svg viewBox="0 0 64 64" style="width:24px;height:24px;">
+          <path d="M32 4 C18 4,10 16,10 28 L10 46 Q10 50,14 47 Q18 44,21 48 Q24 52,27 48 L28 46 Q30 43,32 46 L34 48 Q36 43,38 46 L39 48 Q42 52,45 48 Q48 44,52 47 Q56 50,56 46 L56 28 C56 16,48 4,32 4Z" fill="#c4d4f0"/>
+          <ellipse cx="26" cy="25" rx="2" ry="2.5" fill="#6a4aad"/><ellipse cx="40" cy="25" rx="2" ry="2.5" fill="#6a4aad"/>
+        </svg>
+        <div><span>Casper</span><br><small style="font-size:8px;color:var(--gray);">AGENTIC IT OPS</small></div>
+      </div>
+      <div class="dash-nav-item active"><div class="nav-dot"></div> KPI Dashboard</div>
+      <div class="dash-nav-item"><div class="nav-dot"></div> Incidents</div>
+      <div class="dash-nav-item"><div class="nav-dot"></div> Agent Monitor</div>
+      <div class="dash-nav-item"><div class="nav-dot"></div> Ecosystem</div>
+      <div class="dash-nav-item"><div class="nav-dot"></div> Readiness</div>
+      <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:8px;color:var(--gray);text-transform:uppercase;">Tenant</div>
+        <div style="font-size:10px;font-weight:600;">Demo Corp.</div>
+        <div style="font-size:9px;color:var(--gray);">PRD-100 | S/4HANA</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:8px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--green);"></div>
+          <span style="font-size:9px;color:var(--gray);">All Systems Online</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dash-main">
+      <div class="dash-header">
+        <h3>KPI Dashboard</h3>
+        <div class="refresh-btn">&#x21bb; Refresh</div>
+      </div>
+      <!-- Summary bar -->
+      <div style="display:flex;gap:16px;align-items:center;background:white;border-radius:8px;padding:8px 14px;margin-bottom:14px;font-size:10px;">
+        <span style="font-weight:700;color:#000;">System: PRD-100</span>
+        <span style="color:#ccc;">|</span>
+        <span style="color:#666;">Integration: <strong style="color:#dc2626;">2R</strong> <strong style="color:#16a34a;">1G</strong></span>
+        <span style="color:#666;">Batch: <strong style="color:#d97706;">1A</strong> <strong style="color:#16a34a;">1G</strong></span>
+        <span style="color:#666;">System: <strong style="color:#16a34a;">2G</strong></span>
+        <span style="color:#666;">Pricing: <strong style="color:#dc2626;">2R</strong> <strong style="color:#d97706;">1A</strong></span>
+      </div>
+      <!-- KPI cards -->
+      <div class="kpi-grid">
+        <!-- Integration -->
+        <div class="kpi-domain red-border">
+          <div class="kpi-domain-header" style="background:linear-gradient(135deg,#0076A8,#005C84);">
+            <span>Integration</span>
+            <div class="badges"><span class="kpi-badge red">2 Red</span><span class="kpi-badge green">1 Green</span></div>
+          </div>
+          <div class="kpi-item"><span class="kpi-name">IDoc Success Rate</span><span class="kpi-val red">87%<span class="sparkline" style="color:#dc2626;"><span class="bar" style="height:90%"></span><span class="bar" style="height:85%"></span><span class="bar" style="height:80%"></span><span class="bar" style="height:70%"></span><span class="bar" style="height:60%"></span><span class="bar" style="height:50%"></span></span></span></div>
+          <div class="kpi-item"><span class="kpi-name">Failed Messages</span><span class="kpi-val red">52/hr</span></div>
+          <div class="kpi-item"><span class="kpi-name">API Response (p95)</span><span class="kpi-val green">1.8s</span></div>
+        </div>
+        <!-- Batch -->
+        <div class="kpi-domain amber-border">
+          <div class="kpi-domain-header" style="background:linear-gradient(135deg,#62B5E5,#0076A8);">
+            <span>Batch Processing</span>
+            <div class="badges"><span class="kpi-badge amber">1 Amber</span><span class="kpi-badge green">1 Green</span></div>
+          </div>
+          <div class="kpi-item"><span class="kpi-name">Job Success Rate</span><span class="kpi-val amber">96%</span></div>
+          <div class="kpi-item"><span class="kpi-name">Failed/Cancelled</span><span class="kpi-val green">3/day</span></div>
+        </div>
+        <!-- System -->
+        <div class="kpi-domain">
+          <div class="kpi-domain-header" style="background:linear-gradient(135deg,#009A44,#007A35);">
+            <span>System Health</span>
+            <div class="badges"><span class="kpi-badge green">2 Green</span></div>
+          </div>
+          <div class="kpi-item"><span class="kpi-name">Availability</span><span class="kpi-val green">99.8%</span></div>
+          <div class="kpi-item"><span class="kpi-name">ABAP Dumps</span><span class="kpi-val green">12/day</span></div>
+        </div>
+        <!-- Pricing -->
+        <div class="kpi-domain red-border">
+          <div class="kpi-domain-header" style="background:linear-gradient(135deg,#86BC25,#6B9E1E);">
+            <span>Pricing / Order Flow</span>
+            <div class="badges"><span class="kpi-badge red">2 Red</span><span class="kpi-badge amber">1 Amber</span></div>
+          </div>
+          <div class="kpi-item"><span class="kpi-name">Orders Stuck</span><span class="kpi-val red">45<span class="sparkline" style="color:#dc2626;"><span class="bar" style="height:10%"></span><span class="bar" style="height:20%"></span><span class="bar" style="height:40%"></span><span class="bar" style="height:65%"></span><span class="bar" style="height:85%"></span><span class="bar" style="height:100%"></span></span></span></div>
+          <div class="kpi-item"><span class="kpi-name">Blocked Revenue</span><span class="kpi-val red">&euro;2.3M</span></div>
+          <div class="kpi-item"><span class="kpi-name">Condition Errors</span><span class="kpi-val amber">8</span></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:10px;color:#999;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#dc2626;"></div> Click any Red/Amber KPI to drill down into AI-powered root cause analysis
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 5: TOP-DOWN FLOW -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide flow-slide" data-slide="4">
+  <div class="slide-label">Workflow 1: Top-Down</div>
+  <div class="slide-title" style="font-size:32px;">KPI Breach &#8594; <span class="highlight">AI Root Cause</span> &#8594; One-Click Fix</div>
+  <div class="flow-cols">
+    <!-- Steps -->
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div><h4>Engineer spots Red KPI</h4><p>"Orders Stuck: 45" glows red on the Pricing domain card. Click to drill down.</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div><h4>Agent chain activates</h4><p>Orchestrator spawns Triage &#8594; Pricing Agent &#8594; Integration Agent &#8594; KPI Analyst. All animate live in the agent tree.</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div><h4>Root cause surfaces</h4><p>"Pricing condition ZPR1 expired on 2026-04-09 for material group ELECTRONICS. 45 orders stuck, &euro;2.3M blocked."</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div><h4>Recommended fix presented</h4><p>"Extend ZPR1 validity to 2026-12-31 in VK11. 45 orders auto-reprice on next billing run."</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div><h4>Engineer acts</h4><p>Accept &amp; Execute, Deny, Ask Question (conversational AI chat), or Manual Handle. Full audit trail.</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">6</div>
+        <div><h4>Ecosystem updates</h4><p>ServiceNow ticket resolved. KB article created. Teams card updated. KPI returns to green.</p></div>
+      </div>
+    </div>
+
+    <!-- Agent Tree + Drill-Down Mock -->
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="agent-tree-mock">
+        <h4>&#x26A1; Live Agent Execution Tree</h4>
+        <div class="tree-node done"><div class="status-dot green"></div> Orchestrator <span class="tools">coordinating</span></div>
+        <div class="tree-connector"></div>
+        <div class="tree-indent">
+          <div class="tree-node done"><div class="status-dot green"></div> Triage Agent <span class="tools">classified: Pricing &gt; Expired</span></div>
+          <div class="tree-connector"></div>
+          <div class="tree-node active"><div class="status-dot blue"></div> Pricing Error Agent <span class="tools">READ_TABLE KONP...</span></div>
+          <div class="tree-connector"></div>
+          <div class="tree-indent">
+            <div class="tree-node active"><div class="status-dot blue"></div> &bull; Check KONP table <span class="tools">2.1s</span></div>
+            <div class="tree-node active"><div class="status-dot blue"></div> &bull; Validate T685 records <span class="tools">1.8s</span></div>
+            <div class="tree-node queued"><div class="status-dot gray"></div> &bull; Calculate revenue impact <span class="tools">pending</span></div>
+          </div>
+          <div class="tree-connector"></div>
+          <div class="tree-node queued"><div class="status-dot gray"></div> Integration Agent <span class="tools">queued</span></div>
+          <div class="tree-connector"></div>
+          <div class="tree-node queued"><div class="status-dot gray"></div> KPI Analyst Agent <span class="tools">queued</span></div>
+        </div>
+      </div>
+      <div class="drilldown-mock">
+        <div class="dd-topbar">
+          <span class="back">&larr;</span> Drill-Down: Orders Stuck (Pricing Error) &mdash; PRD-100
+        </div>
+        <div class="dd-cols">
+          <div class="dd-rootcause">
+            <h5>Root Cause Analysis</h5>
+            <div class="dd-finding">
+              Pricing condition <strong>ZPR1</strong> for material group <strong>ELECTRONICS</strong> expired on <strong>2026-04-09</strong>. 45 sales orders created after expiry have no valid pricing. Partner: CUSTOMER_ABC. Revenue impact: <strong style="color:#ff6b6b;">&euro;2,300,000</strong>.
+            </div>
+            <h5>Recommended Fix</h5>
+            <div class="dd-rec">
+              Extend ZPR1 validity to 2026-12-31 in VK11 for material group ELECTRONICS. 45 orders will auto-reprice on next billing run.
+            </div>
+            <div class="dd-actions">
+              <button class="dd-btn accept">&#10003; Accept &amp; Execute</button>
+              <button class="dd-btn deny">&#10007; Deny</button>
+              <button class="dd-btn chat">&#x1f4ac; Ask Question</button>
+            </div>
+          </div>
+          <div style="padding:14px;">
+            <h5 style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);font-weight:700;margin-bottom:8px;">Execution Timeline</h5>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;gap:6px;align-items:center;"><div style="width:4px;height:4px;border-radius:50%;background:var(--green);"></div> 14:30:01 Orchestrator started</div>
+              <div style="display:flex;gap:6px;align-items:center;"><div style="width:4px;height:4px;border-radius:50%;background:var(--green);"></div> 14:30:03 Triage: Pricing &gt; Expired</div>
+              <div style="display:flex;gap:6px;align-items:center;"><div style="width:4px;height:4px;border-radius:50%;background:var(--cyan);"></div> 14:30:05 Pricing Agent: Checking KONP...</div>
+              <div style="display:flex;gap:6px;align-items:center;"><div style="width:4px;height:4px;border-radius:50%;background:var(--cyan);"></div> 14:30:08 Pricing Agent: 45 stuck orders found</div>
+              <div style="display:flex;gap:6px;align-items:center;"><div style="width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.2);"></div> 14:30:10 KPI Analyst: queued...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 6: BOTTOM-UP FLOW -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide bottomup-slide" data-slide="5">
+  <div class="slide-label">Workflow 2: Bottom-Up</div>
+  <div class="slide-title" style="font-size:32px;">Anomaly &#8594; <span class="highlight-blue">Auto-Triage</span> &#8594; Teams Alert &#8594; Resolution</div>
+  <div class="bu-flow">
+    <div class="bu-stage" style="border-color:rgba(220,38,38,0.3);">
+      <div class="stage-header">
+        <div class="stage-icon" style="background:rgba(220,38,38,0.15);color:#ff6b6b;">&#x26A0;</div>
+        <div><h4>Anomaly Detected</h4><div class="stage-sub">Monitoring Agent</div></div>
+      </div>
+      <div class="bu-detail">
+        <div class="item"><div class="bullet" style="background:#ff6b6b;"></div> 30 IDoc failures in 10 min</div>
+        <div class="item"><div class="bullet" style="background:#ff6b6b;"></div> Datadog: CPU 92% on sap-prd-01</div>
+        <div class="item"><div class="bullet" style="background:var(--cyan);"></div> Cross-correlated automatically</div>
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> Published to Event Mesh</div>
+      </div>
+    </div>
+    <div class="arrow-between">&#8594;</div>
+    <div class="bu-stage" style="border-color:rgba(139,92,246,0.3);">
+      <div class="stage-header">
+        <div class="stage-icon" style="background:rgba(139,92,246,0.15);color:#a78bfa;">&#x1f50d;</div>
+        <div><h4>Auto-Triage</h4><div class="stage-sub">Triage Agent</div></div>
+      </div>
+      <div class="bu-detail">
+        <div class="item"><div class="bullet" style="background:#a78bfa;"></div> Classified: Integration &gt; IDoc</div>
+        <div class="item"><div class="bullet" style="background:#a78bfa;"></div> Priority: P1 (critical)</div>
+        <div class="item"><div class="bullet" style="background:#a78bfa;"></div> KB search: similar pattern found</div>
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> ServiceNow INC created</div>
+      </div>
+    </div>
+    <div class="arrow-between">&#8594;</div>
+    <div class="bu-stage" style="border-color:rgba(0,163,224,0.3);">
+      <div class="stage-header">
+        <div class="stage-icon" style="background:rgba(0,163,224,0.15);color:var(--cyan);">&#x1f4e2;</div>
+        <div><h4>Teams Alert</h4><div class="stage-sub">Adaptive Card</div></div>
+      </div>
+      <div class="bu-detail">
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:10px;border:1px solid rgba(255,255,255,0.1);">
+          <div style="font-size:11px;font-weight:700;color:#ff6b6b;">&#x1f534; P1: IDoc Failure Spike</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.5);margin-top:4px;">30 failures in 10 min</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.5);">Impact: &euro;1.8M at risk</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.5);">INC: INC0012346</div>
+          <div style="display:flex;gap:4px;margin-top:6px;">
+            <div style="padding:3px 8px;background:var(--green);border-radius:4px;font-size:8px;font-weight:700;">Accept Fix</div>
+            <div style="padding:3px 8px;background:rgba(255,255,255,0.1);border-radius:4px;font-size:8px;font-weight:600;">View Details</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-between">&#8594;</div>
+    <div class="bu-stage" style="border-color:rgba(0,118,168,0.3);">
+      <div class="stage-header">
+        <div class="stage-icon" style="background:rgba(0,118,168,0.15);color:var(--blue);">&#x1f916;</div>
+        <div><h4>Agent Diagnosis</h4><div class="stage-sub">Parallel Agents</div></div>
+      </div>
+      <div class="bu-detail">
+        <div class="item"><div class="bullet" style="background:orange;"></div> Integration Agent: WE20 analysis</div>
+        <div class="item"><div class="bullet" style="background:var(--cyan);"></div> KPI Analyst: &euro;1.8M impact</div>
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> Root: Missing output ZE01</div>
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> Fix: Add ZE01 + BD87 reprocess</div>
+      </div>
+    </div>
+    <div class="arrow-between">&#8594;</div>
+    <div class="bu-stage" style="border-color:rgba(134,188,37,0.3);">
+      <div class="stage-header">
+        <div class="stage-icon" style="background:rgba(134,188,37,0.15);color:var(--green);">&#10003;</div>
+        <div><h4>Resolution</h4><div class="stage-sub">Full Lifecycle</div></div>
+      </div>
+      <div class="bu-detail">
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> Engineer accepts fix</div>
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> ServiceNow resolved</div>
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> KB article auto-generated</div>
+        <div class="item"><div class="bullet" style="background:var(--green);"></div> KPI returns to green</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 7: SRE + ITSM ECOSYSTEM -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide ecosystem-slide" data-slide="6">
+  <div class="slide-label">Universal Integration</div>
+  <div class="slide-title" style="font-size:32px;">Your Tools. <span class="highlight">Our Intelligence.</span> Zero Install.</div>
+  <div class="eco-grid">
+    <div class="eco-panel">
+      <h4>&#x1f4e1; SRE Tool Integration <span class="badge" style="background:rgba(0,163,224,0.15);color:var(--cyan);">Webhook</span></h4>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px;">Paste one webhook URL into your existing tools. Casper normalizes alerts into a unified pipeline. No agents, no SDKs.</p>
+      <div class="tool-grid">
+        <div class="tool-chip"><span class="tool-icon">&#x1f415;</span> Datadog</div>
+        <div class="tool-chip"><span class="tool-icon">&#x1f50d;</span> Splunk</div>
+        <div class="tool-chip"><span class="tool-icon">&#x1f4df;</span> PagerDuty</div>
+        <div class="tool-chip"><span class="tool-icon">&#x1f4ca;</span> Grafana</div>
+        <div class="tool-chip"><span class="tool-icon">&#x1f30a;</span> Dynatrace</div>
+        <div class="tool-chip"><span class="tool-icon">&#x1f525;</span> Prometheus</div>
+        <div class="tool-chip"><span class="tool-icon">&#x2601;</span> Cloud ALM</div>
+        <div class="tool-chip"><span class="tool-icon">&#x1f527;</span> Custom</div>
+        <div class="tool-chip" style="border-color:var(--green);"><span class="tool-icon">+</span> Add yours</div>
+      </div>
+    </div>
+    <div class="eco-panel">
+      <h4>&#x1f3ab; ServiceNow ITSM <span class="badge" style="background:rgba(134,188,37,0.15);color:var(--green);">Bi-Directional</span></h4>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px;">Full incident lifecycle automation. Casper creates, updates, and resolves tickets &mdash; and auto-generates KB articles.</p>
+      <div class="snow-flow">
+        <div class="snow-step"><span class="s-arrow">&#8594;</span> Auto-create incident (INC) with full context</div>
+        <div class="snow-step"><span class="s-arrow">&#8594;</span> Update work notes as agents diagnose</div>
+        <div class="snow-step"><span class="s-arrow">&#8594;</span> Auto-resolve when engineer accepts fix</div>
+        <div class="snow-step"><span class="s-arrow">&#8594;</span> Create Change Request (if needed)</div>
+        <div class="snow-step"><span class="s-arrow">&#8594;</span> Generate KB article (draft for review)</div>
+        <div class="snow-step"><span class="s-arrow">&#8592;</span> Inbound sync: SNOW updates reflect in Casper</div>
+        <div class="snow-step"><span class="s-arrow">&#8596;</span> CMDB auto-mapping: SAP systems to CIs</div>
+      </div>
+    </div>
+    <div class="eco-panel">
+      <h4>&#x1f4ac; Microsoft Teams <span class="badge" style="background:rgba(0,118,168,0.15);color:var(--blue);">Bot Framework</span></h4>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px;">Adaptive Cards with action buttons. Accept fixes, view details, or dismiss &mdash; directly from Teams.</p>
+      <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:12px;border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:11px;font-weight:700;color:#ff6b6b;margin-bottom:4px;">&#x1f534; P1: IDoc Failure Spike</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.5);line-height:1.6;">System: PRD-100 &bull; 45 failed &bull; &euro;2.3M blocked<br>Root Cause: ZPR1 expired &bull; INC0012345</div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <div style="padding:4px 10px;background:var(--green);border-radius:4px;font-size:9px;font-weight:700;">&#10003; Accept Fix</div>
+          <div style="padding:4px 10px;background:var(--blue);border-radius:4px;font-size:9px;font-weight:700;">&#x1f50d; View</div>
+          <div style="padding:4px 10px;background:rgba(255,255,255,0.1);border-radius:4px;font-size:9px;font-weight:600;">&#10007; Dismiss</div>
+        </div>
+      </div>
+    </div>
+    <div class="eco-panel">
+      <h4>&#x1f50c; MCP Protocol <span class="badge" style="background:rgba(134,188,37,0.15);color:var(--green);">Future-Proof</span></h4>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px;">Model Context Protocol turns any SAP OData service into an AI-callable tool. Config-only, zero code.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="snow-step"><span class="s-arrow" style="color:var(--cyan);">&#x2699;</span> odata-mcp-proxy: SAP OData &#8594; MCP tools</div>
+        <div class="snow-step"><span class="s-arrow" style="color:var(--cyan);">&#x2699;</span> @cap-js/mcp-server: Casper as MCP provider</div>
+        <div class="snow-step"><span class="s-arrow" style="color:var(--cyan);">&#x2699;</span> ServiceNow MCP: native ITSM integration</div>
+        <div class="snow-step"><span class="s-arrow" style="color:var(--cyan);">&#x2699;</span> Atlassian MCP: Jira + Confluence</div>
+        <div class="snow-step"><span class="s-arrow" style="color:var(--cyan);">&#x2699;</span> Client self-service: add your MCP servers</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 8: AGENT HUB -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide agents-slide" data-slide="7">
+  <div class="slide-label">Agent Fleet</div>
+  <div class="slide-title" style="font-size:32px;">8 Specialized Agents. <span class="highlight">One Unified Brain.</span></div>
+  <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:4px;">Each agent is a domain expert &mdash; trained on SAP transaction codes, BAPI interfaces, and enterprise best practices.</div>
+  <div class="agents-grid">
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(134,188,37,0.15);">&#x1f4e1;</div><span class="a-status active">Active</span></div>
+      <h5>Monitoring Agent</h5><p>Always-running. Polls Cloud ALM + RFC every 5 min. Detects anomalies before humans.</p>
+      <span class="a-model">Claude Haiku</span>
+    </div>
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(139,92,246,0.15);">&#x1f50d;</div><span class="a-status active">Active</span></div>
+      <h5>Triage Agent</h5><p>Classifies incidents in &lt;5s. Routes to domain agent. Triggers Teams + ServiceNow.</p>
+      <span class="a-model">Claude Haiku</span>
+    </div>
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(249,115,22,0.15);">&#x26A1;</div><span class="a-status active">Active</span></div>
+      <h5>Integration Agent</h5><p>IDoc failures, middleware errors, API issues. Reads IDOC_STATUS_GET, Cloud Integration MPL.</p>
+      <span class="a-model">Claude Sonnet</span>
+    </div>
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(0,118,168,0.15);">&#x1f4b0;</div><span class="a-status active">Active</span></div>
+      <h5>Pricing Error Agent</h5><p>Checks KONP/T685, validates conditions, finds stuck orders, calculates revenue impact.</p>
+      <span class="a-model">Claude Sonnet</span>
+    </div>
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(0,163,224,0.15);">&#x1f4ca;</div><span class="a-status active">Active</span></div>
+      <h5>KPI Analyst Agent</h5><p>Maps incidents to KPIs. Calculates business impact in EUR. Generates executive summaries.</p>
+      <span class="a-model">Claude Haiku</span>
+    </div>
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(255,255,255,0.08);">&#x1f5a5;</div><span class="a-status phase2">Phase 2</span></div>
+      <h5>SAP Basis Agent</h5><p>SM21 logs, ST22 dumps, system health. Deep OS and kernel-level SAP diagnostics.</p>
+      <span class="a-model">Claude Sonnet</span>
+    </div>
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(255,255,255,0.08);">&#x1f4cb;</div><span class="a-status phase2">Phase 2</span></div>
+      <h5>Functional Agent</h5><p>ABAP dumps, workflow analysis, transport logs. Business process-level diagnostics.</p>
+      <span class="a-model">GPT-4o</span>
+    </div>
+    <div class="agent-card">
+      <div class="a-header"><div class="a-icon" style="background:rgba(255,255,255,0.08);">&#x2601;</div><span class="a-status phase2">Phase 2</span></div>
+      <h5>SaaS/COTS Agent</h5><p>Generic REST/GraphQL connector. Extend Casper to Salesforce, Workday, SuccessFactors.</p>
+      <span class="a-model">Claude Haiku</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 9: WHY GAME-CHANGER -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide gamechange-slide" data-slide="8">
+  <div class="slide-label" style="position:relative;z-index:1;">The Impact</div>
+  <div class="slide-title" style="font-size:36px;position:relative;z-index:1;">Why This <span class="highlight">Changes Everything</span></div>
+  <div class="gc-grid">
+    <div class="gc-card">
+      <div class="gc-icon" style="background:rgba(134,188,37,0.12);">&#x23F1;</div>
+      <h4>60-Second Resolution</h4>
+      <p>From anomaly detection to root cause + fix recommendation in under 60 seconds. No more 4-hour triage cycles.</p>
+      <div class="metric">95%</div>
+      <div class="metric-label">Faster mean-time-to-resolution</div>
+    </div>
+    <div class="gc-card">
+      <div class="gc-icon" style="background:rgba(0,118,168,0.12);">&#x1f9e0;</div>
+      <h4>SAP Domain Intelligence</h4>
+      <p>Agents understand transaction codes, BAPIs, IDocs, pricing conditions. Not generic IT &mdash; deep SAP expertise.</p>
+      <div class="metric">8</div>
+      <div class="metric-label">Specialized domain agents</div>
+    </div>
+    <div class="gc-card">
+      <div class="gc-icon" style="background:rgba(0,163,224,0.12);">&#x1f310;</div>
+      <h4>Unified Observability</h4>
+      <p>SRE tools + SAP native + ServiceNow in one pane. Cross-correlate Datadog CPU spikes with IDoc failures automatically.</p>
+      <div class="metric">6+</div>
+      <div class="metric-label">SRE tools integrated out of the box</div>
+    </div>
+    <div class="gc-card">
+      <div class="gc-icon" style="background:rgba(220,38,38,0.12);">&#x1f4b8;</div>
+      <h4>Revenue Protection</h4>
+      <p>Pricing errors, stuck orders, and blocked revenue are caught before they cascade. Business impact quantified in EUR.</p>
+      <div class="metric">&euro;2.3M</div>
+      <div class="metric-label">Revenue saved in demo scenario</div>
+    </div>
+    <div class="gc-card">
+      <div class="gc-icon" style="background:rgba(0,154,68,0.12);">&#x1f680;</div>
+      <h4>Zero Client Install</h4>
+      <p>30 minutes to first value. Cloud Connector + 1 RFC user. No BTP license, no HANA, no code changes needed.</p>
+      <div class="metric">30min</div>
+      <div class="metric-label">Time to first value (Tier 0)</div>
+    </div>
+    <div class="gc-card">
+      <div class="gc-icon" style="background:rgba(139,92,246,0.12);">&#x1f4d6;</div>
+      <h4>Self-Healing Knowledge</h4>
+      <p>Every resolution auto-generates a ServiceNow KB article. Future incidents match via vector search &mdash; faster over time.</p>
+      <div class="metric">78%</div>
+      <div class="metric-label">Agent-resolved without escalation</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 10: PRICING -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide pricing-slide" data-slide="9">
+  <div class="slide-label" style="position:relative;z-index:1;">Subscription Model</div>
+  <div class="slide-title" style="font-size:36px;position:relative;z-index:1;">Right-Sized for <span class="highlight">Every Client</span></div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="tier">Essentials</div>
+      <div class="price">&euro;2,500<span>/mo</span></div>
+      <div class="features">
+        <div class="feat"><span class="check">&#10003;</span> 3 agents (Triage + Monitoring + 1)</div>
+        <div class="feat"><span class="check">&#10003;</span> 1 KPI domain</div>
+        <div class="feat"><span class="check">&#10003;</span> 200 resolutions/month</div>
+        <div class="feat"><span class="check">&#10003;</span> 1 SAP system</div>
+        <div class="feat"><span class="check">&#10003;</span> Teams alerts (immediate)</div>
+        <div class="feat"><span class="check">&#10003;</span> SRE webhooks</div>
+      </div>
+    </div>
+    <div class="price-card featured">
+      <div class="tier">Professional</div>
+      <div class="price">&euro;7,500<span>/mo</span></div>
+      <div class="features">
+        <div class="feat"><span class="check">&#10003;</span> All 8 agents</div>
+        <div class="feat"><span class="check">&#10003;</span> All 4 KPI domains</div>
+        <div class="feat"><span class="check">&#10003;</span> 1,000 resolutions/month</div>
+        <div class="feat"><span class="check">&#10003;</span> 5 SAP + 3 SaaS connections</div>
+        <div class="feat"><span class="check">&#10003;</span> Full Teams + digest</div>
+        <div class="feat"><span class="check">&#10003;</span> ServiceNow ITSM</div>
+        <div class="feat"><span class="check">&#10003;</span> 500 chat messages/month</div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="tier">Enterprise</div>
+      <div class="price">&euro;18,000<span>/mo</span></div>
+      <div class="features">
+        <div class="feat"><span class="check">&#10003;</span> All + custom agents</div>
+        <div class="feat"><span class="check">&#10003;</span> All + custom KPI domains</div>
+        <div class="feat"><span class="check">&#10003;</span> Unlimited resolutions</div>
+        <div class="feat"><span class="check">&#10003;</span> Unlimited connections</div>
+        <div class="feat"><span class="check">&#10003;</span> Auto-remediation (Tier 3)</div>
+        <div class="feat"><span class="check">&#10003;</span> Custom dashboards</div>
+        <div class="feat"><span class="check">&#10003;</span> 15-min P1 SLA</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:20px;position:relative;z-index:1;">
+    <div style="font-size:12px;color:rgba(255,255,255,0.4);">One-time: Readiness Assessment &euro;5K &bull; Onboarding &euro;10-25K &bull; Custom Agent &euro;15K &bull; Custom KPI Domain &euro;8K</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 11: CTA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide cta-slide" data-slide="10">
+  <svg class="ghost-cta" viewBox="0 0 64 64">
+    <defs>
+      <radialGradient id="cg3" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#e8eeff"/><stop offset="100%" stop-color="#c4d4f0"/></radialGradient>
+    </defs>
+    <path d="M32 4 C18 4,10 16,10 28 L10 46 Q10 50,14 47 Q18 44,21 48 Q24 52,27 48 L28 46 Q30 43,32 46 L34 48 Q36 43,38 46 L39 48 Q42 52,45 48 Q48 44,52 47 Q56 50,56 46 L56 28 C56 16,48 4,32 4Z" fill="url(#cg3)"/>
+    <ellipse cx="26.2" cy="25.5" rx="2.2" ry="3" fill="#6a4aad"/><ellipse cx="40.2" cy="25.5" rx="2.2" ry="3" fill="#6a4aad"/>
+    <path d="M27 33 Q32 39,37 33" fill="none" stroke="#6a4aad" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <div class="slide-label">Let's Talk</div>
+  <div class="slide-title">Ready to Make IT Operations <span class="highlight">Autonomous</span>?</div>
+  <div class="slide-subtitle">
+    Start with 30 minutes of setup. See your first autonomous resolution within a week. Scale to full enterprise coverage in 90 days.
+  </div>
+  <div class="cta-buttons">
+    <button class="cta-btn primary">Schedule a Demo</button>
+    <button class="cta-btn secondary">Download Architecture Brief</button>
+  </div>
+  <div style="margin-top:48px;display:flex;gap:40px;position:relative;z-index:1;">
+    <div style="text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--green);">30min</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);">To first value</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--cyan);">&lt;60s</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);">Resolution time</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:white;">95%</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);">MTTR improvement</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--green);">78%</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);">Auto-resolved</div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:80px;font-size:11px;color:rgba(255,255,255,0.3);z-index:1;">
+    &copy; 2026 Deloitte Consulting &bull; Project Casper &bull; Agentic IT Operations Platform
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- Navigation -->
+<div class="nav-bar">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" style="width:28px;height:28px;">
+      <path d="M32 4 C18 4,10 16,10 28 L10 46 Q10 50,14 47 Q18 44,21 48 Q24 52,27 48 L28 46 Q30 43,32 46 L34 48 Q36 43,38 46 L39 48 Q42 52,45 48 Q48 44,52 47 Q56 50,56 46 L56 28 C56 16,48 4,32 4Z" fill="#c4d4f0"/>
+      <ellipse cx="26" cy="25" rx="2" ry="2.5" fill="#6a4aad"/><ellipse cx="40" cy="25" rx="2" ry="2.5" fill="#6a4aad"/>
+    </svg>
+    <div><span>Casper</span><br><small>Deloitte Agentic IT Operations</small></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="nav-btn" id="prevBtn" onclick="prevSlide()">&#8592; Previous</button>
+    <div class="slide-counter" id="slideCounter">1 / 11</div>
+    <button class="nav-btn primary" id="nextBtn" onclick="nextSlide()">Next &#8594;</button>
+  </div>
+</div>
+
+<div class="key-hint">
+  Navigate: <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> arrow keys
+</div>
+
+<script>
+  let current = 0;
+  const total = document.querySelectorAll('.slide').length;
+  const slides = document.querySelectorAll('.slide');
+
+  function goToSlide(n) {
+    if (n < 0 || n >= total) return;
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    document.getElementById('slideCounter').textContent = `${current + 1} / ${total}`;
+    document.getElementById('progressBar').style.width = `${((current + 1) / total) * 100}%`;
+    document.getElementById('prevBtn').style.opacity = current === 0 ? '0.3' : '1';
+    document.getElementById('nextBtn').textContent = current === total - 1 ? 'Restart ↺' : 'Next →';
+  }
+
+  function nextSlide() {
+    if (current === total - 1) { goToSlide(0); return; }
+    goToSlide(current + 1);
+  }
+  function prevSlide() { goToSlide(current - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
+
+  // Init
+  goToSlide(0);
+</script>
+</body>
+</html>
