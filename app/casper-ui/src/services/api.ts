@@ -97,6 +97,26 @@ export async function getChatHistory(incidentId: string): Promise<ChatMessage[]>
   return data;
 }
 
+// ---- Orders Service ----
+
+export async function getHoldOrders(maxRows = 500): Promise<any[]> {
+  try {
+    const { data } = await api.get('/orders/getHoldOrders', { params: { maxRows } });
+    return data.value || data;
+  } catch {
+    return [];
+  }
+}
+
+export async function getOrderSummary(): Promise<any> {
+  try {
+    const { data } = await api.get('/orders/getOrderSummary');
+    return data.value ?? data;
+  } catch {
+    return null;
+  }
+}
+
 // ---- Expense Service ----
 
 export async function submitExpense(expense: any): Promise<{ success: boolean; invoiceNumber: string }> {
@@ -115,6 +135,26 @@ export async function getExpenses(filters?: Record<string, string>): Promise<any
     return data.value || data;
   } catch {
     return [];
+  }
+}
+
+// ---- Invoices Service ----
+
+export async function getInvoices(maxRows = 500): Promise<any[]> {
+  try {
+    const { data } = await api.get('/invoices/getInvoices', { params: { maxRows } });
+    return data.value || data;
+  } catch {
+    return [];
+  }
+}
+
+export async function getAgeingSummary(): Promise<any> {
+  try {
+    const { data } = await api.get('/invoices/getAgeingSummary');
+    return data.value ?? data;
+  } catch {
+    return null;
   }
 }
 

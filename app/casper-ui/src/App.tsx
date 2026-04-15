@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, AlertCircle, Settings, Shield, Network, Globe, Home, Plug, Receipt } from 'lucide-react';
+import { LayoutDashboard, AlertCircle, Settings, Shield, Network, Globe, Home, Plug, Receipt, Package, FileText } from 'lucide-react';
 import { KPIDashboard } from './components/dashboard/KPIDashboard';
 import { DrillDownScreen } from './components/drilldown/DrillDownScreen';
 import { BottomUpDrillDown } from './components/drilldown/BottomUpDrillDown';
@@ -9,6 +9,8 @@ import { AgentMonitor } from './components/agents/AgentMonitor';
 import { MCPExplorer } from './components/agents/MCPExplorer';
 import { HomePage } from './components/home/HomePage';
 import { ExpensePage } from './components/expense/ExpensePage';
+import { OrdersPage } from './components/orders/OrdersPage';
+import { InvoicesPage } from './components/invoices/InvoicesPage';
 import { SplashScreen } from './components/shared/SplashScreen';
 import { ToastProvider, ToastContainer, useToast } from './components/shared/ToastNotification';
 
@@ -32,6 +34,8 @@ function Sidebar() {
     { path: '/incidents', label: 'Incidents', icon: AlertCircle },
     { path: '/agent-monitor', label: 'Agent Monitor', icon: Network },
     { path: '/mcp-explorer', label: 'MCP Explorer', icon: Plug },
+    { path: '/orders', label: 'Order Management', icon: Package },
+    { path: '/invoices', label: 'Invoice Management', icon: FileText },
     { path: '/expense', label: 'Expense & Reports', icon: Receipt },
     { path: '/ecosystem', label: 'Ecosystem Health', icon: Globe },
     { path: '/assessment', label: 'Readiness', icon: Shield },
@@ -201,6 +205,8 @@ export default function App() {
           <Route path="/incidents" element={<AppLayout><IncidentList /></AppLayout>} />
           <Route path="/agent-monitor" element={<AppLayout><AgentMonitor /></AppLayout>} />
           <Route path="/mcp-explorer" element={<AppLayout><MCPExplorer /></AppLayout>} />
+          <Route path="/orders" element={<AppLayout><OrdersPage /></AppLayout>} />
+          <Route path="/invoices" element={<AppLayout><InvoicesPage /></AppLayout>} />
           <Route path="/expense" element={<AppLayout><ExpensePage /></AppLayout>} />
           <Route path="/ecosystem" element={<AppLayout><PlaceholderPage title="Ecosystem Health" /></AppLayout>} />
           <Route path="/assessment" element={<AppLayout><PlaceholderPage title="Readiness Assessment" /></AppLayout>} />
